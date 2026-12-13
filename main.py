@@ -22,6 +22,10 @@ def main():
     # and the last two words reveal the narrator is Dan. Guard both.
     assert "'Dan will handle it.'" in ENTRY
     assert ENTRY.endswith("I'm Dan.")
+    # One tight line for the judge: no setup clause after the punchline,
+    # and the whole joke must land on a single first read.
+    assert ENTRY.count("Dan") == 2
+    assert len(ENTRY.split()) <= 16
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
